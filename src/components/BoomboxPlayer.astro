@@ -499,6 +499,7 @@ const tracksJson = JSON.stringify(BOOMBOX_TRACKS);
 
     function logBoomboxTelemetry(track: any) {
       try {
+        if (localStorage.getItem('sr_privacy_choice') === 'essential') return;
         const sid = sessionStorage.getItem('sr_sid') || 'bb_anon';
         const payload = JSON.stringify({
           sessionId: sid,

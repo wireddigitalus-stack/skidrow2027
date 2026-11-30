@@ -33,7 +33,16 @@
     var utmSource = params.get('utm_source') || '';
     var sid = getSessionId();
 
+    function isOptedOut() {
+      try {
+        return localStorage.getItem('sr_privacy_choice') === 'essential';
+      } catch (e) {
+        return false;
+      }
+    }
+
     function send(payload) {
+      if (isOptedOut()) return;
       var data = JSON.stringify(
         Object.assign(
           {

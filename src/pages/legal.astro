@@ -5,30 +5,63 @@ import { SITE } from '../data/site';
 ---
 
 <Layout
-  title="Legal, Privacy & Credits"
-  description="Legal notice, privacy policy, contact details, and site credits for Skid Row Inc."
+  title="Legal, Privacy & Terms of Use"
+  description="Official Terms of Use, Privacy Policy, cookie-free analytics disclosure, and contact credits for Skid Row Inc."
 >
   <section class="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-16">
     <p class="font-mono-meta text-xs tracking-[0.25em] text-crimson uppercase">
       Official Notice
     </p>
     <h1 class="font-display mt-1 text-5xl text-white uppercase sm:text-6xl">
-      Legal &amp; Privacy Policy
+      Legal, Privacy &amp; Terms
     </h1>
     <div class="slash-divider mt-4 w-24" />
 
-    <div class="mt-8 space-y-8 text-sm leading-relaxed text-chalk/85 sm:text-base">
-      <div class="border border-white/10 bg-coal p-6">
-        <h2 class="font-display text-2xl text-white uppercase">Copyright &amp; Trademarks</h2>
+    <div class="mt-8 space-y-6 text-sm leading-relaxed text-chalk/85 sm:text-base">
+      <div id="terms" class="scroll-mt-24 border border-white/10 bg-coal p-6">
+        <h2 class="font-display text-2xl text-white uppercase">Terms of Use &amp; Copyright</h2>
         <p class="mt-2">
-          &copy; 2026&ndash;2027 Skid Row Inc. All Rights Reserved. All music, lyrics, album artwork, logos, photography, and trademarks appearing on this site are the property of Skid Row Inc. or their respective copyright holders and may not be reproduced without written permission.
+          &copy; 2026&ndash;2027 Skid Row Inc. All Rights Reserved. All music, lyrics, album artwork, logos, photography, video, and trademarks appearing on <strong class="text-white">skidrow.com</strong> are the property of Skid Row Inc. or their respective copyright holders and may not be reproduced, redistributed, or used commercially without prior written permission.
+        </p>
+        <p class="mt-3 text-ash">
+          Tour dates, venues, support acts, and ticket links are subject to change. All ticket purchases and merchandise orders are fulfilled by their respective official third-party ticketing partners or the official Skid Row Merch Store.
+        </p>
+      </div>
+
+      <div id="privacy" class="scroll-mt-24 border border-white/10 bg-coal p-6">
+        <h2 class="font-display text-2xl text-white uppercase">Privacy &amp; Cookie-Free Analytics</h2>
+        <p class="mt-2">
+          SkidRow.com is built privacy-first. We do <strong class="text-white">not</strong> use third-party advertising trackers or cross-site marketing cookies on public pages.
+        </p>
+        <ul class="mt-3 list-disc space-y-1.5 pl-5 text-ash">
+          <li>
+            <strong class="text-white">Anonymous Aggregate Analytics:</strong> We record cookie-less, aggregate pageview and button-click counts alongside general network city/region (derived at the edge without storing raw IP addresses or personal identifiers) solely to understand global fan interest and plan tour stops.
+          </li>
+          <li>
+            <strong class="text-white">Your Choice:</strong> Selecting <em>Essential Only</em> in our privacy banner immediately disables aggregate visit stats in your browser.
+          </li>
+        </ul>
+        <button
+          type="button"
+          id="open-privacy-prefs"
+          class="mt-4 border border-white/20 bg-obsidian px-3.5 py-2 font-mono-meta text-[11px] font-bold tracking-wider text-white uppercase transition-colors hover:border-crimson hover:bg-crimson"
+        >
+          Manage Privacy Preferences
+        </button>
+      </div>
+
+      <div class="border border-white/10 bg-coal p-6">
+        <h2 class="font-display text-2xl text-white uppercase">Mailing List &amp; Fan Data</h2>
+        <p class="mt-2">
+          When you voluntarily join the Skid Row Mailing List, the information you submit (such as name, email, optional phone, and ZIP/postal code) is stored securely and synced with our email platform (MailerLite) solely to send official band news, music releases, and tour pre-sale alerts. We never sell or rent fan contact information. You may unsubscribe with one click in any email or request full data removal anytime via{' '}
+          <a href={`mailto:${SITE.contactEmail}`} class="text-crimson underline">{SITE.contactEmail}</a>.
         </p>
       </div>
 
       <div class="border border-white/10 bg-coal p-6">
-        <h2 class="font-display text-2xl text-white uppercase">Privacy &amp; Mailing List Data</h2>
+        <h2 class="font-display text-2xl text-white uppercase">Embedded Media &amp; External Links</h2>
         <p class="mt-2">
-          When you opt in to the Skid Row Mailing List, your contact information is used solely to deliver official band news, 2027 tour pre-sale notifications, and music release updates. We never sell fan contact information. You may unsubscribe at any time via any official newsletter email or by contacting management.
+          Official music videos and Boombox audio tracks stream from YouTube (using privacy-enhanced click-to-load embeds where supported) only when you choose to press Play. External links to Bandsintown, streaming platforms, and <a href={SITE.storeUrl} target="_blank" rel="noopener noreferrer" class="text-white underline">shopskidrow.com</a> are governed by those services' own privacy policies.
         </p>
       </div>
 
@@ -36,10 +69,32 @@ import { SITE } from '../data/site';
         <h2 class="font-display text-2xl text-white uppercase">Credits &amp; Contact</h2>
         <ul class="mt-3 space-y-2 text-ash">
           <li><strong class="text-white">Press Photography:</strong> Carl Timpone &amp; official Skid Row archives</li>
-          <li><strong class="text-white">Management / Inquiries:</strong> <a href={`mailto:${SITE.contactEmail}`} class="text-crimson underline">{SITE.contactEmail}</a></li>
+          <li><strong class="text-white">Management / Legal Inquiries:</strong> <a href={`mailto:${SITE.contactEmail}`} class="text-crimson underline">{SITE.contactEmail}</a></li>
           <li><strong class="text-white">Official Domain:</strong> <a href={SITE.url} class="text-white underline">www.skidrow.com</a></li>
+          <li>
+            <strong class="text-white">Site Design &amp; Engineering:</strong>{' '}
+            <a
+              href="https://www.wireddigitalcreative.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="font-bold text-white underline transition-colors hover:text-crimson"
+            >
+              WIRED&#9889;DIGITAL
+            </a>
+          </li>
         </ul>
       </div>
     </div>
   </section>
 </Layout>
+
+<script is:inline>
+  var prefBtn = document.getElementById('open-privacy-prefs');
+  if (prefBtn) {
+    prefBtn.addEventListener('click', function () {
+      if (typeof window.__openPrivacyPreferences === 'function') {
+        window.__openPrivacyPreferences();
+      }
+    });
+  }
+</script>
