@@ -19,6 +19,14 @@ export async function handlePulsePost(request: Request): Promise<Response> {
       : 'pageview';
 
     const ua = request.headers.get('user-agent') || '';
+    // Ignore automated crawlers, headless scanners & link-preview bots (e.g. Council Bluffs/Des Moines IA data centers)
+    if (
+      /bot\b|crawl|spider|slurp|headless|lighthouse|pagespeed|facebookexternalhit|whatsapp|slackbot|discordbot|twitterbot|telegrambot|linkedinbot|applebot|google-inspection|bingpreview|vercel-screenshot|uptime/i.test(
+        ua
+      )
+    ) {
+      return new Response(null, { status: 204, headers: { 'Cache-Control': 'no-store' } });
+    }
     const deviceType =
       body.deviceType && ['mobile', 'tablet', 'desktop'].includes(body.deviceType)
         ? body.deviceType

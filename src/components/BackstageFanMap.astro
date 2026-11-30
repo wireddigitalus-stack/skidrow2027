@@ -10,7 +10,7 @@
       <div class="min-w-0">
         <div class="flex flex-wrap items-center gap-2">
           <span class="inline-flex items-center gap-1.5 border border-crimson/60 bg-crimson/15 px-2 py-0.5 font-mono-meta text-[10px] font-bold tracking-[0.18em] text-crimson uppercase">
-            <span id="geo-live-dot" class="h-1.5 w-1.5 rounded-full bg-crimson"></span>
+            <span id="geo-live-dot" class="h-1.5 w-1.5 animate-pulse rounded-full bg-crimson"></span>
             Live Geo Radar
           </span>
           <h2 class="font-display text-2xl tracking-wide text-white uppercase sm:text-3xl">
@@ -18,13 +18,13 @@
           </h2>
           <span
             id="geo-power-badge"
-            class="border border-white/15 bg-coal px-2 py-0.5 font-mono-meta text-[9px] tracking-widest text-ash uppercase"
+            class="border border-emerald-500/40 bg-coal px-2 py-0.5 font-mono-meta text-[9px] tracking-widest text-emerald-400 uppercase"
           >
-            Standby • 0% CPU
+            Active
           </span>
         </div>
         <p id="geo-summary-line" class="font-mono-meta mt-1 text-[11px] text-ash uppercase">
-          Automatic IP &amp; cellular city telemetry • Click to open interactive globe &amp; USA map
+          Automatic IP &amp; cellular city telemetry • Loading visitor map…
         </p>
       </div>
 
@@ -54,19 +54,19 @@
         <button
           type="button"
           id="toggle-fan-map"
-          aria-expanded="false"
+          aria-expanded="true"
           aria-controls="fan-map-collapsible"
           class="ml-1 inline-flex items-center gap-1.5 border border-white/25 bg-obsidian px-3 py-1.5 font-mono-meta text-[11px] font-bold tracking-wider text-white uppercase transition-colors hover:border-crimson hover:bg-crimson"
         >
-          <span id="toggle-fan-map-label">Open Map</span>
-          <span id="toggle-fan-map-icon" class="text-xs leading-none">&#9662;</span>
+          <span id="toggle-fan-map-label">Collapse</span>
+          <span id="toggle-fan-map-icon" class="text-xs leading-none">&#9652;</span>
         </button>
       </div>
     </div>
   </div>
 
-  <!-- Collapsible Body (Collapsed by Default — Zero Canvas Rendering Until Opened) -->
-  <div id="fan-map-collapsible" class="hidden border-t border-white/10">
+  <!-- Collapsible Body (Open by Default; Collapse Anytime for 0% CPU Standby) -->
+  <div id="fan-map-collapsible" class="border-t border-white/10">
     <!-- Secondary Filter Row: Traffic Segment + Overlay Toggles + Globe Camera Presets -->
     <div class="flex flex-wrap items-center justify-between gap-2.5 border-b border-white/10 bg-obsidian/70 px-4 py-3 sm:px-5">
       <!-- Traffic Filter Pills -->
@@ -484,8 +484,8 @@
       graticule = geoGraticule10();
     }
 
-    // State (Starts collapsed to save CPU/battery)
-    let isExpanded = false;
+    // State (Open by default; still collapsible anytime to 0% CPU standby)
+    let isExpanded = true;
     let rafId: number | null = null;
     let geoData: GeoPayload | null = null;
     let mapMode: MapMode = 'globe';
@@ -561,12 +561,12 @@
     }
 
     function heatColor(ratio: number, dimmed = false): string {
-      if (ratio <= 0) return dimmed ? '#0d0d11' : '#16161d';
-      if (dimmed) return '#271316';
-      if (ratio < 0.2) return '#421014';
-      if (ratio < 0.45) return '#6f1218';
-      if (ratio < 0.72) return '#a8151b';
-      return '#e21c21';
+      if (ratio <= 0) return dimmed ? 'rgba(13, 13, 17, 0.85)' : 'rgba(22, 22, 29, 0.9)';
+      if (dimmed) return 'rgba(80, 16, 20, 0.22)';
+      if (ratio < 0.2) return 'rgba(226, 28, 33, 0.14)';
+      if (ratio < 0.45) return 'rgba(226, 28, 33, 0.24)';
+      if (ratio < 0.72) return 'rgba(226, 28, 33, 0.36)';
+      return 'rgba(226, 28, 33, 0.48)';
     }
 
     function resizeCanvas() {
@@ -1757,5 +1757,7 @@
     if ((window as any).__latestBackstageGeo) {
       applyGeoData((window as any).__latestBackstageGeo);
     }
+
+    syncAnimationLoop();
   }
 </script>

@@ -353,23 +353,42 @@ const usingSupabase = isSupabaseConfigured();
               </div>
             </div>
 
-            <!-- Live Recent Event Stream -->
-            <div class="border border-white/12 bg-coal p-5">
-              <h3 class="font-display text-xl text-white uppercase">Live Event Stream</h3>
-              <div class="mt-3 overflow-x-auto">
-                <table class="w-full text-left text-xs">
-                  <thead class="border-b border-white/10 font-mono-meta text-[10px] text-ash uppercase">
-                    <tr>
-                      <th class="py-2 pr-3">Time</th>
-                      <th class="py-2 pr-3">Event</th>
-                      <th class="py-2 pr-3">Path / Target</th>
-                      <th class="py-2 pr-3">Location</th>
-                      <th class="py-2 pr-3">Device</th>
-                      <th class="py-2">Source</th>
-                    </tr>
-                  </thead>
-                  <tbody id="recent-events" class="divide-y divide-white/5 text-chalk/85"></tbody>
-                </table>
+            <!-- Live Recent Event Stream (Collapsed by Default) -->
+            <div class="border border-white/12 bg-coal">
+              <div class="flex flex-wrap items-center justify-between gap-3 px-5 py-4">
+                <div class="flex items-center gap-2.5">
+                  <h3 class="font-display text-xl text-white uppercase">Live Event Stream</h3>
+                  <span id="event-stream-count" class="border border-white/15 bg-obsidian px-2 py-0.5 font-mono-meta text-[10px] text-ash uppercase">
+                    0 events
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  id="toggle-event-stream"
+                  aria-expanded="false"
+                  aria-controls="event-stream-body"
+                  class="inline-flex items-center gap-1.5 border border-white/20 bg-obsidian px-3 py-1.5 font-mono-meta text-[11px] font-bold tracking-wider text-chalk uppercase transition-colors hover:border-crimson hover:bg-crimson hover:text-white"
+                >
+                  <span id="toggle-event-stream-label">Show Stream</span>
+                  <span id="toggle-event-stream-icon" class="text-xs leading-none">&#9662;</span>
+                </button>
+              </div>
+              <div id="event-stream-body" class="hidden border-t border-white/10 px-5 pt-2 pb-5">
+                <div class="overflow-x-auto">
+                  <table class="w-full text-left text-xs">
+                    <thead class="border-b border-white/10 font-mono-meta text-[10px] text-ash uppercase">
+                      <tr>
+                        <th class="py-2 pr-3">Time</th>
+                        <th class="py-2 pr-3">Event</th>
+                        <th class="py-2 pr-3">Path / Target</th>
+                        <th class="py-2 pr-3">Location</th>
+                        <th class="py-2 pr-3">Device</th>
+                        <th class="py-2">Source</th>
+                      </tr>
+                    </thead>
+                    <tbody id="recent-events" class="divide-y divide-white/5 text-chalk/85"></tbody>
+                  </table>
+                </div>
               </div>
             </div>
           </section>
@@ -1334,6 +1353,11 @@ const usingSupabase = isSupabaseConfigured();
             .join('');
 
           // Live Event Stream
+          const streamCount = document.getElementById('event-stream-count');
+          if (streamCount) {
+            const n = (a.recentEvents || []).length;
+            streamCount.textContent = `${n} recent ${n === 1 ? 'event' : 'events'}`;
+          }
           document.getElementById('recent-events')!.innerHTML = a.recentEvents
             .map((e: any) => {
               const t = new Date(e.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
@@ -1788,6 +1812,19 @@ const usingSupabase = isSupabaseConfigured();
             resetEditor();
             loadPosts();
           }
+        });
+
+        // Toggle Live Event Stream (collapsed by default)
+        let streamOpen = false;
+        const streamToggleBtn = document.getElementById('toggle-event-stream');
+        streamToggleBtn?.addEventListener('click', () => {
+          streamOpen = !streamOpen;
+          document.getElementById('event-stream-body')?.classList.toggle('hidden', !streamOpen);
+          streamToggleBtn.setAttribute('aria-expanded', String(streamOpen));
+          const lbl = document.getElementById('toggle-event-stream-label');
+          const ico = document.getElementById('toggle-event-stream-icon');
+          if (lbl) lbl.textContent = streamOpen ? 'Hide Stream' : 'Show Stream';
+          if (ico) ico.innerHTML = streamOpen ? '&#9652;' : '&#9662;';
         });
 
         document.getElementById('btn-seed-posts')?.addEventListener('click', runSeedPosts);
